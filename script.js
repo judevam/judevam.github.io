@@ -31,9 +31,10 @@ document.addEventListener("DOMContentLoaded", () => {
     statusEl.style.display = "";
   }
 
+  // The button always links to resume.html, which embeds CONTENT.resumeUrl —
+  // we just show/hide it based on whether a resume is configured at all.
   const resumeEl = document.getElementById("hero-resume");
   if (CONTENT.resumeUrl) {
-    resumeEl.href = CONTENT.resumeUrl;
     resumeEl.style.display = "";
   }
 

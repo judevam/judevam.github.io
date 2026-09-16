@@ -40,23 +40,20 @@ document.addEventListener("DOMContentLoaded", () => {
   renderImageGroup("image-slot-1", "images-after-approach", d.imagesAfterApproach);
   renderImageGroup("image-slot-2", "images-after-outcome", d.imagesAfterOutcome);
 
+  // Videos between text sections — each can hold as many YouTube/Vimeo links or video files as you want.
+  renderVideoGroup("video-slot-0", "videos-after-overview", d.videosAfterOverview);
+  renderVideoGroup("video-slot-1", "videos-after-approach", d.videosAfterApproach);
+  renderVideoGroup("video-slot-2", "videos-after-outcome", d.videosAfterOutcome);
+
   // Extra overflow gallery at the bottom (for photos not tied to a specific section)
   if (d.images && d.images.length) {
     document.getElementById("project-images").style.display = "";
     renderImageGroup("project-images", "detail-images", d.images);
   }
 
-  // Videos — add as many as you want. Supports YouTube, Vimeo, or direct video files.
-  if (d.videos && d.videos.length) {
-    document.getElementById("project-video").style.display = "";
-    const container = document.getElementById("detail-videos");
-    d.videos.forEach(url => {
-      const wrapper = document.createElement("div");
-      wrapper.className = "video-wrapper";
-      wrapper.innerHTML = buildVideoEmbed(url);
-      container.appendChild(wrapper);
-    });
-  }
+  // Videos not tied to a specific section — add as many as you want.
+  // Supports YouTube, Vimeo, or direct video files.
+  renderVideoGroup("project-video", "detail-videos", d.videos);
 
   // External link (optional)
   if (project.externalLink) {
@@ -118,6 +115,21 @@ function renderImageGroup(sectionId, containerId, images) {
     img.alt = "";
     img.loading = "lazy";
     container.appendChild(img);
+  });
+  section.style.display = "";
+}
+
+// Renders a list of video URLs/filenames into the given container as embeds,
+// and shows the wrapping section. Does nothing if the array is empty/missing.
+function renderVideoGroup(sectionId, containerId, videos) {
+  if (!videos || !videos.length) return;
+  const section = document.getElementById(sectionId);
+  const container = document.getElementById(containerId);
+  videos.forEach(url => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "video-wrapper";
+    wrapper.innerHTML = buildVideoEmbed(url);
+    container.appendChild(wrapper);
   });
   section.style.display = "";
 }

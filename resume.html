@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="description" content="Resume — engineering portfolio." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="hero project-hero">
+    <div class="wrap hero-inner">
+      <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+      <h1 class="name" id="resume-name" style="font-size: clamp(2rem, 5vw, 3rem);">Resume</h1>
+      <div class="hero-actions">
+        <a class="resume-btn" id="resume-download" href="" download>Download PDF ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="resume-viewer">
+      <div class="wrap">
+        <iframe id="resume-frame" class="resume-frame" src="" title="Resume"></iframe>
+        <p class="about-text" id="resume-fallback" style="display:none;">
+          Your browser couldn't display the embedded resume. <a id="resume-fallback-link" href="">Open it directly</a> instead.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="back-link" href="index.html">&larr; Back to portfolio</a>
+    </div>
+  </footer>
+
+  <script src="content.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const url = CONTENT.resumeUrl || "";
+      document.getElementById("resume-download").href = url;
+      document.getElementById("resume-fallback-link").href = url;
+
+      if (!url) {
+        document.getElementById("resume-viewer").innerHTML =
+          '<div class="wrap"><p class="about-text">No resume is configured yet.</p></div>';
+        return;
+      }
+      if (!/\.pdf(\?|#|$)/i.test(url)) {
+        document.getElementById("resume-fallback").innerHTML =
+          'This file isn\'t a PDF, so it can\'t be embedded here. <a href="' + url + '">Open/download it directly</a> instead.';
+        document.getElementById("resume-fallback").style.display = "";
+        document.getElementById("resume-frame").style.display = "none";
+        return;
+      }
+      document.getElementById("resume-frame").src = url;
+    });
+  </script>
+</body>
+</html>
