@@ -3,104 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
   <title>Project</title>
-
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="description" content="Project detail page from an engineering portfolio." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <header class="hero project-hero">
-    <div class="wrap hero-inner">
-      <a class="back-link" href="index.html">&larr; Back to all projects</a>
-      <p class="eyebrow" id="project-code"></p>
-      <h1 class="name" id="project-title" style="font-size: clamp(2rem, 5vw, 3rem);"></h1>
-      <p class="role" id="project-year"></p>
-      <div class="stack-tags" id="project-stack" style="margin-top: 16px;"></div>
-    </div>
-  </header>
-
+  <!-- Legacy URL shim: project.html?id=... redirects to projects/<id>/ (see project.js). -->
   <main>
-    <section id="project-overview">
-      <div class="wrap">
-        <h2 class="section-title" id="overview-title">Overview</h2>
-        <p class="about-text" id="detail-overview"></p>
+    <section><div class="wrap">
+      <p class="about-text" id="redirect-msg">Redirecting&hellip;</p>
+      <div id="not-found" style="display:none;">
+        <h2 class="section-title">Project not found</h2>
+        <p class="about-text">That project doesn't exist or the link is out of date.
+        <a href="index.html#projects">Go back to all projects</a>.</p>
       </div>
-    </section>
-
-    <section id="image-slot-0" class="image-slot" style="display:none;">
-      <div class="wrap image-gallery" id="images-after-overview"></div>
-    </section>
-
-    <section id="video-slot-0" class="video-slot" style="display:none;">
-      <div class="wrap video-group" id="videos-after-overview"></div>
-    </section>
-
-    <section id="project-approach">
-      <div class="wrap">
-        <h2 class="section-title" id="approach-title">Approach</h2>
-        <p class="about-text" id="detail-approach"></p>
-      </div>
-    </section>
-
-    <section id="image-slot-1" class="image-slot" style="display:none;">
-      <div class="wrap image-gallery" id="images-after-approach"></div>
-    </section>
-
-    <section id="video-slot-1" class="video-slot" style="display:none;">
-      <div class="wrap video-group" id="videos-after-approach"></div>
-    </section>
-
-    <section id="project-outcome">
-      <div class="wrap">
-        <h2 class="section-title" id="outcome-title">Outcome/Challenges</h2>
-        <p class="about-text" id="detail-outcome"></p>
-      </div>
-    </section>
-
-    <section id="image-slot-2" class="image-slot" style="display:none;">
-      <div class="wrap image-gallery" id="images-after-outcome"></div>
-    </section>
-
-    <section id="video-slot-2" class="video-slot" style="display:none;">
-      <div class="wrap video-group" id="videos-after-outcome"></div>
-    </section>
-
-    <section id="project-video" style="display:none;">
-      <div class="wrap">
-        <h2 class="section-title">Video</h2>
-        <div class="video-group" id="detail-videos"></div>
-      </div>
-    </section>
-
-    <section id="project-images" style="display:none;">
-      <div class="wrap">
-        <h2 class="section-title">Gallery</h2>
-        <div class="image-gallery" id="detail-images"></div>
-      </div>
-    </section>
-
-    <section id="project-external" style="display:none;">
-      <div class="wrap">
-        <h2 class="section-title">Link</h2>
-        <div class="contact-links" id="detail-external"></div>
-      </div>
-    </section>
+    </div></section>
   </main>
-
-  <footer>
-    <div class="wrap">
-      <a class="back-link" href="index.html">&larr; Back to all projects</a>
-    </div>
-  </footer>
-
   <script src="content.js"></script>
+  <script src="projects.generated.js"></script>
   <script src="project.js"></script>
 </body>
 </html>

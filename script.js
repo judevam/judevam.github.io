@@ -42,12 +42,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("about-text").textContent = CONTENT.about.trim().replace(/\s+/g, " ");
   document.getElementById("about-location").textContent = CONTENT.location ? `Based in ${CONTENT.location}` : "";
 
-  // Projects — each card links to its own detail page (project.html?id=...)
+  // Projects — each card links to its own static page (projects/<id>/)
   const projectsList = document.getElementById("projects-list");
   CONTENT.projects.forEach(p => {
     const card = document.createElement("a");
     card.className = "project-card fade-in";
-    card.href = `project.html?id=${encodeURIComponent(p.id)}`;
+    card.href = `projects/${encodeURIComponent(p.id)}/`;
     card.style.textDecoration = "none";
     card.style.color = "inherit";
 
