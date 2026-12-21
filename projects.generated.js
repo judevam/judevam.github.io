@@ -54,7 +54,7 @@
  {
   "id": "finger-lock-vault",
   "code": "",
-  "title": "Jude's Impenetrable Vault - A Safe You Open With Your Fingers",
+  "title": "Neural Net Impenetrable Vault",
   "year": "2026",
   "summary": "A safe that opens when you hold up a secret three-number code with your fingers. A neural network I built in PyTorch reads each number, then runs fully on an Arduino UNO Q.",
   "stack": [

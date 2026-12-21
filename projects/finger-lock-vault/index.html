@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jude&#x27;s Impenetrable Vault - A Safe You Open With Your Fingers - Jude Vamenta</title>
+  <title>Neural Net Impenetrable Vault - Jude Vamenta</title>
   <meta name="description" content="A safe that opens when you hold up a secret three-number code with your fingers. A neural network I built in PyTorch reads each number, then runs fully on an Arduino UNO Q." />
   <link rel="canonical" href="https://judevam.github.io/projects/finger-lock-vault/" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Jude Vamenta" />
-  <meta property="og:title" content="Jude&#x27;s Impenetrable Vault - A Safe You Open With Your Fingers" />
+  <meta property="og:title" content="Neural Net Impenetrable Vault" />
   <meta property="og:description" content="A safe that opens when you hold up a secret three-number code with your fingers. A neural network I built in PyTorch reads each number, then runs fully on an Arduino UNO Q." />
   <meta property="og:url" content="https://judevam.github.io/projects/finger-lock-vault/" />
   <meta property="og:image" content="https://judevam.github.io/projects/finger-lock-vault/vault-build.png" />
@@ -28,7 +28,7 @@
     <div class="wrap hero-inner">
       <a class="back-link" href="../../index.html#projects">&larr; Back to all projects</a>
       
-      <h1 class="name" style="font-size: clamp(2rem, 5vw, 3rem);">Jude&#x27;s Impenetrable Vault - A Safe You Open With Your Fingers</h1>
+      <h1 class="name" style="font-size: clamp(2rem, 5vw, 3rem);">Neural Net Impenetrable Vault</h1>
       <p class="role">2026</p>
       <div class="stack-tags" style="margin-top: 16px;"><span class="tag">Machine Learning</span><span class="tag">Computer Vision</span><span class="tag">Embedded Systems</span><span class="tag">Python</span></div>
       <div class="hero-actions" style="margin-top: 24px;"><a class="resume-btn" href="https://github.com/judevam/ME193" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div>
@@ -42,7 +42,7 @@
 <p>A neural network I built in PyTorch reads each number. If the three numbers match the code, a servo pulls the latch open. If not, the safe stays locked, and three wrong tries in a row set off a lockdown.</p>
 <p>I trained the network on my laptop with a new USB webcam, then moved the trained weights to an Arduino UNO Q, which now runs the whole lock by itself: camera, neural network, decision logic, servo latch, and an optional live "vault" web page.</p>
 <p><strong>Something fun that we didn't do in class:</strong> a heist-themed live vault page, a live view of what each convolution layer sees, Grad-CAM heatmaps that show where the network looks, an alarm lockdown, and a status display on the UNO Q's built-in LED matrix.</p></div></div></section>
-<section><div class="wrap"><h2 class="section-title">Demo Videos</h2><div class="about-text"><p><strong>Vault demo: everything running on the UNO Q with no computer, then trying it on a friend (Luca)</strong></p></div><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/t6oTvjOx2SM" title="Jude&#x27;s Impenetrable Vault - A Safe You Open With Your Fingers - video 1" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><div class="about-text"><p><strong>Computer interface demo</strong></p></div><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/u7TjSd_4F7U" title="Jude&#x27;s Impenetrable Vault - A Safe You Open With Your Fingers - video 2" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div></section>
+<section><div class="wrap"><h2 class="section-title">Demo Videos</h2><div class="about-text"><p><strong>Vault demo: everything running on the UNO Q with no computer, then trying it on a friend (Luca)</strong></p></div><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/t6oTvjOx2SM" title="Neural Net Impenetrable Vault - video 1" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><div class="about-text"><p><strong>Computer interface demo</strong></p></div><div class="video-wrapper"><iframe src="https://www.youtube.com/embed/u7TjSd_4F7U" title="Neural Net Impenetrable Vault - video 2" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div></section>
 <section><div class="wrap"><h2 class="section-title">Pictures</h2><div class="image-gallery"><figure style="margin:0"><a class="zoom" href="vault-build.png" data-caption="Full build with no computer: the UNO Q on top of the safe, the webcam on a post over the red square"><img src="vault-build.png" alt="Full build with no computer: the UNO Q on top of the safe, the webcam on a post over the red square" width="1011" height="1347" loading="lazy" decoding="async"></a><figcaption class="meta-line">Full build with no computer: the UNO Q on top of the safe, the webcam on a post over the red square</figcaption></figure><figure style="margin:0"><a class="zoom" href="lock-mechanism.png" data-caption="The lock mechanism: a micro servo turns a latch that catches the door handle"><img src="lock-mechanism.png" alt="The lock mechanism: a micro servo turns a latch that catches the door handle" width="1011" height="1347" loading="lazy" decoding="async"></a><figcaption class="meta-line">The lock mechanism: a micro servo turns a latch that catches the door handle</figcaption></figure></div></div></section>
 <section><div class="wrap"><h2 class="section-title">Starting small: fitting a V by hand</h2><div class="about-text"><p>Before the finger network, I trained tiny models on a V-shaped set of points, writing every gradient by hand in NumPy (I checked them against numerical gradients, and they agreed to about 1e-6).</p>
 <ul>
