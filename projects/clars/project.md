@@ -22,10 +22,11 @@ The goal was a robot that is useful and also knows its limits: ask it to walk an
 ![CLARS from the side, showing the 3D-printed panels](clars-angle.jpg)
 ![CLARS from the back](clars-back.jpg)
 ![MQTT Computer User Interface - "Mission Control"](mission-control.png)
-
-https://youtu.be/6pMMkVTyYy4
+![The personality dials in Mission Control: humor, honesty and sass](personality-dials.png)
 
 https://youtu.be/6taRvmMgCVU
+
+https://youtu.be/6pMMkVTyYy4
 
 ## Model Comparison
 
@@ -152,8 +153,6 @@ Everything is in one repo. Two programs run on the robot, and the `tools/` folde
 4. The personality dials: random voice lines, and personality.
 5. Gestures!
 6. The CLARS voice lines specifically when the SASS dial is turned up to 100%.
-
-![The personality dials in Mission Control: humor, honesty and sass](personality-dials.png)
 
 ## Reflection
 
