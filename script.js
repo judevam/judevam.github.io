@@ -44,7 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Projects — each card links to its own static page (projects/<id>/)
   const projectsList = document.getElementById("projects-list");
-  CONTENT.projects.forEach(p => {
+  // build.py already wrote the cards into index.html (so link previews/crawlers see them); only draw them here if that is missing
+  if (!projectsList.children.length) CONTENT.projects.forEach(p => {
     const card = document.createElement("a");
     card.className = "project-card fade-in";
     card.href = `projects/${encodeURIComponent(p.id)}/`;

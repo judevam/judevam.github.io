@@ -37,6 +37,7 @@
 
   <main>
     <div id="project-blocks">
+<section><div class="wrap"><h2 class="section-title">At a glance</h2><dl class="glance"><div><dt>What</dt><dd>A walking robot whose brain is a language model running fully offline on an Arduino UNO Q (no cloud, no GPU)</dd></div><div><dt>How it stays safe</dt><dd>The model writes a short plan, then a code layer validates it before any servo moves</dd></div><div><dt>Result</dt><dd>Qwen2.5-1.5B got 22/23 test commands right on its own and 11/11 safe after validation</dd></div><div><dt>Tech</dt><dd>Arduino UNO Q, Qwen2.5-1.5B, MQTT, servos, IMU, OLED, 3D-printed body</dd></div><div><dt>Course</dt><dd>ME 193 final project</dd></div></dl></div></section>
 <section><div class="wrap"><h2 class="section-title">Who is CLARS?</h2><div class="about-text"><p>CLARS was born from my love of TARS, the blocky walking robot in the 2014 hit sci-fi film, <em>Interstellar</em>.</p>
 <p>CLARS (Claude + TARS) is a walking robot with a language model for a brain. The model, <strong>Qwen2.5-1.5B</strong>, runs on an Arduino UNO Q. No cloud LLM (despite its name) and no GPU.</p>
 <p>Commands arrive over MQTT (<code>ME193/q/jude/cmd</code>). The model turns each one into a short plan, a code layer checks the plan, and only then does the robot act. It replies on <code>ME193/q/jude</code> and reports progress on <code>ME193/q/jude/status</code>.</p>

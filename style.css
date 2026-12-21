@@ -568,3 +568,9 @@ code {
   border-radius: 3px;
 }
 button { font-family: inherit; }
+
+/* At a glance box */
+.glance { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1px; margin:0; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.glance > div { background:#fff; padding:16px 18px; }
+.glance dt { font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+.glance dd { margin:0; line-height:1.5; }

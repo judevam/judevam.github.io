@@ -4,12 +4,12 @@ const CONTENT = {
   eyebrow: "Project Portfolio",
   name: "Jude Vamenta",
   role: "BS Mechanical Engineering, Minor in Music Engineering",
-  tagline: "Tufts University '27.",
+  tagline: "Tufts University '27. Incoming at LEGO this spring.",
 
   // photo for the homepage.
   photo: "me.JPG",
 
-  status: "Open to internships — Spring 2027",
+  status: "Open to entry-level roles — Summer 2027",
 
   // resume — put a PDF
   resumeUrl: "Jude Vamenta Resume 2026.pdf", // must be a PDF — the resume page embeds it directly in the browser
@@ -31,10 +31,12 @@ const CONTENT = {
   // ---- Skills ----
   // Group however makes sense for your field
   skills: [
+    { category: "Robotics & Controls", items: ["PD / PID Control", "Computer Vision (OpenCV, ArUco)", "Q-learning", "State Machines", "On-device LLMs"] },
+    { category: "Programming", items: ["Python", "MicroPython", "C++", "MATLAB", "LabVIEW"] },
+    { category: "Embedded & Communication", items: ["ESP32", "Arduino", "MQTT", "ESP-NOW", "Servos, IMUs, Sensors"] },
     { category: "Design & CAD", items: ["SolidWorks", "Onshape", "COMSOL"] },
-    { category: "Programming", items: ["MATLAB", "C++", "LabVIEW"] },
-    { category: "Electronics & PCB Design", items: ["KiCad", "PCB Design", "Arduino", "ESP32 / Embedded Systems"] },
-    { category: "Fabrication", items: ["3D Printers", "Laser Cutting", "Drill Press, Lathe, Mill"] }
+    { category: "Electronics & PCB", items: ["KiCad", "PCB Design"] },
+    { category: "Fabrication", items: ["3D Printing", "Laser Cutting", "Drill Press, Lathe, Mill"] }
   ],
 
   // ---- Contact ----

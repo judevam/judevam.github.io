@@ -6,6 +6,7 @@ tags: Robotics, Computer Vision, Embedded Systems, CAD, Controls
 order: 2
 link: https://github.com/judevam/FinalRobotME35/tree/main
 thumbnail: image-1.jpg
+glance: What: Two cooperating robots that recreate a 3x3 color-grid image with marbles | How: An RC bot loads marbles into an autonomous bot, which a ceiling camera guides to each drop zone | My role: AutoBot software: overhead-camera localization, navigation controller, mission state machine and ESP32 firmware | Result: Both robots worked and passed marbles between them; the AutoBot completed full runs in testing and finished the live drawing after a tape jam and a loose wheel | Team: Group of six | Tech: Python, OpenCV and ArUco tags, ESP32, PD control, MQTT, Onshape
 ---
 
 ## Overview

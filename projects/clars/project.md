@@ -6,6 +6,7 @@ tags: Robotics, Embedded Systems, LLM, Controls, CAD
 order: 0
 thumbnail: clars-front.jpg
 link: https://github.com/judevam/ME193-FINAL
+glance: What: A walking robot whose brain is a language model running fully offline on an Arduino UNO Q (no cloud, no GPU) | How it stays safe: The model writes a short plan, then a code layer validates it before any servo moves | Result: Qwen2.5-1.5B got 22/23 test commands right on its own and 11/11 safe after validation | Tech: Arduino UNO Q, Qwen2.5-1.5B, MQTT, servos, IMU, OLED, 3D-printed body | Course: ME 193 final project
 ---
 
 ## Who is CLARS?
