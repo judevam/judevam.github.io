@@ -1,6 +1,5 @@
 ---
 title: Load Lifting Robot
-code: SPEC 02
 year: 2025
 summary: Electronics and Controls - Robot design to lift, move, and measure various payloads
 tags: Raspberry Pi, Circuit Design, Robotics

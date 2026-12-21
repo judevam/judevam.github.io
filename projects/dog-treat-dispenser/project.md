@@ -1,6 +1,5 @@
 ---
 title: Assistive Dog Treat Dispenser
-code: SPEC 04
 year: 2025
 summary: Engineering Design - Designing and fabricating a dog treat dispenser that can easily be accessed by a owner in a wheelchair.
 tags: CAD, 3D Printing, Human interaction, Design

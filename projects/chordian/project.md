@@ -1,6 +1,5 @@
 ---
 title: The Chordian
-code: SPEC 01
 year: 2025
 summary: Electronic Musical Instrument Design - An Electronic Accordion.
 tags: Music, Sensors, Electronics, Manufacturing

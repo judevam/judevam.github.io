@@ -175,15 +175,6 @@ def clean_dirname(md):
     return md.stem
 
 
-def next_code():
-    nums = []
-    for md in PROJECTS.glob("[!_]*/project.md"):
-        m = re.search(r"^code:\s*SPEC\s*(\d+)", md.read_text(encoding="utf-8-sig"), re.M)
-        if m:
-            nums.append(int(m.group(1)))
-    return max(nums, default=0) + 1
-
-
 def next_order():
     nums = []
     for md in PROJECTS.glob("[!_]*/project.md"):
@@ -228,7 +219,7 @@ def main():
                 print(f"  {t}   ({len(body)} chars)")
             return
 
-        code, order = next_code(), next_order()
+        order = next_order()
         for md, title, props, body in rows:
             slug = slugify(title)
             dest = PROJECTS / slug
@@ -245,7 +236,7 @@ def main():
             m_year = re.search(r"20\d\d", props.get("date", "") + " " + props.get("created", ""))
             year = props.get("year") or (m_year.group(0) if m_year else "")
             tags = props.get("tags") or props.get("tech") or props.get("skills") or ""
-            front = ["---", f"title: {title}", f"code: SPEC {code:02d}", f"year: {year}",
+            front = ["---", f"title: {title}", f"year: {year}",
                      f"summary: {summary}", f"tags: {tags}", f"order: {order}", "---", "",
                      text]
             if not text.lstrip().startswith("#"):
@@ -263,7 +254,6 @@ def main():
                     optimize_folder(dest, quiet=True)
                 except ImportError:
                     pass
-            code += 1
             order += 1
         if not a.dry_run:
             print("\nNext: review each project.md (summary / tags / year), then double-click update.bat")

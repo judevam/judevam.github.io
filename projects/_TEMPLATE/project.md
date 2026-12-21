@@ -1,6 +1,5 @@
 ---
 title: My Project Title
-code: SPEC 06
 year: 2026
 summary: One or two sentences shown on the homepage card.
 tags: CAD, Electronics, Controls

@@ -1,6 +1,5 @@
 ---
 title: Two-Player Motorized Tabletop Ball Game
-code: SPEC 03
 year: 2025
 summary: Electronics and Controls - Building a game from scratch using microcontrollers and motors
 tags: Design, Electronics, Controls, Sensors

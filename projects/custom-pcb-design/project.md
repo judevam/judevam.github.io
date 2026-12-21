@@ -1,6 +1,5 @@
 ---
 title: Custom PCB Design
-code: SPEC 05
 year: 2025
 summary: Electronics and Controls - Two custom PCBs designed in KiCad: a multi-voltage breadboard power supply and a high-current H-bridge motor driver.
 tags: KiCad, PCB Design, Electronics

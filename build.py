@@ -267,7 +267,8 @@ def render_blocks_html(p, folder):
                     f'<img src="{esc(src)}" alt="{esc(alt)}"{dims} loading="lazy" decoding="async"></a>'
                     + (f'<figcaption class="meta-line">{esc(cap)}</figcaption>' if cap else "")
                     + "</figure>")
-            cur.append('<div class="image-gallery">' + "".join(figs) + "</div>")
+            cls = "image-gallery single" if len(figs) == 1 else "image-gallery"   # a lone image (diagram, screenshot) gets shown larger
+            cur.append(f'<div class="{cls}">' + "".join(figs) + "</div>")
         elif b["type"] == "video":
             n_vid += 1
             cur.append(f'<div class="video-wrapper">{video_embed(page_src(b["src"], slug), f"{title} - video {n_vid}")}</div>')
@@ -304,7 +305,7 @@ PAGE = Template("""<!DOCTYPE html>
   <header class="hero project-hero">
     <div class="wrap hero-inner">
       <a class="back-link" href="../../index.html#projects">&larr; Back to all projects</a>
-      <p class="eyebrow">$code</p>
+      $eyebrow
       <h1 class="name" style="font-size: clamp(2rem, 5vw, 3rem);">$title</h1>
       <p class="role">$year</p>
       <div class="stack-tags" style="margin-top: 16px;">$tags</div>
@@ -343,7 +344,7 @@ def write_page(p, folder):
                     '</div></div></section>')
     page = PAGE.substitute(
         title=esc(p["title"]), site=esc(SITE_NAME), desc=esc(p["summary"] or f'{p["title"]} - project by {SITE_NAME}'),
-        url=f'{SITE_URL}/projects/{p["id"]}/', ogimage=ogimage, code=esc(p["code"]), year=esc(p["year"]),
+        url=f'{SITE_URL}/projects/{p["id"]}/', ogimage=ogimage, eyebrow=(f'<p class="eyebrow">{esc(p["code"])}</p>' if p["code"] else ""), year=esc(p["year"]),
         tags="".join(f'<span class="tag">{esc(t)}</span>' for t in p["stack"]),
         blocks=render_blocks_html(p, folder), external=external)
     (folder / "index.html").write_text(page, encoding="utf-8")

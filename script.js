@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ${thumbHtml}
       <div class="project-body">
         <div class="project-title-row">
-          <span class="project-code">${escapeHtml(p.code || "")}</span>
+          ${p.code ? `<span class="project-code">${escapeHtml(p.code)}</span>` : ""}
           <span class="project-year">${escapeHtml(p.year || "")}</span>
         </div>
         <h3 class="project-title">${escapeHtml(p.title)}</h3>
