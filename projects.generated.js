@@ -14,7 +14,75 @@
    "CAD"
   ],
   "thumbnail": "projects/clars/clars-front.jpg",
-  "externalLink": "",
+  "externalLink": "https://github.com/judevam/ME193-FINAL",
+  "aliases": []
+ },
+ {
+  "id": "djude",
+  "code": "",
+  "title": "DJude - The Desktop DJ Pet",
+  "year": "2026",
+  "summary": "A desktop companion robot that controls Spotify with a joystick, picks playlists from colored vinyl records with a color sensor, and bobs its head to the music.",
+  "stack": [
+   "Robotics",
+   "CAD",
+   "Embedded Systems",
+   "Electronics",
+   "Music"
+  ],
+  "thumbnail": "projects/djude/image.jpg",
+  "externalLink": "https://github.com/judevam/ME35/tree/main/Midterm%20Robot%20Pet",
+  "aliases": []
+ },
+ {
+  "id": "marble-drawing",
+  "code": "",
+  "title": "Marble Drawing Robots",
+  "year": "2026",
+  "summary": "Two robots work together to recreate a 3x3 color-grid image with marbles: a remote-controlled robot collects and loads the marbles, and a camera-guided autonomous robot delivers and arranges them.",
+  "stack": [
+   "Robotics",
+   "Computer Vision",
+   "Embedded Systems",
+   "CAD",
+   "Controls"
+  ],
+  "thumbnail": "projects/marble-drawing/image-1.jpg",
+  "externalLink": "https://github.com/judevam/FinalRobotME35/tree/main",
+  "aliases": []
+ },
+ {
+  "id": "line-following-robot",
+  "code": "",
+  "title": "Line Following Robot",
+  "year": "2026",
+  "summary": "An autonomous robot that follows a black line with two color sensors and PD control, plays a different song for each colored marker it passes, and reports each color to a second ESP32 over ESP-NOW.",
+  "stack": [
+   "Robotics",
+   "Controls",
+   "Embedded Systems",
+   "Sensors",
+   "CAD"
+  ],
+  "thumbnail": "projects/line-following-robot/1e12d565-7bb4-408e-aa73-c52d70674ed0.jpg",
+  "externalLink": "https://github.com/judevam/ME35/tree/main/ESPNOW",
+  "aliases": []
+ },
+ {
+  "id": "servo-clock",
+  "code": "",
+  "title": "ESP32 Servo Clock",
+  "year": "2026",
+  "summary": "An analog-style clock built from two geared servos. It sets itself from an online time API and, at the press of a button, points its hands at the two teams in the next Premier League match.",
+  "stack": [
+   "Embedded Systems",
+   "CAD",
+   "Mechanisms",
+   "Fabrication",
+   "Electronics"
+  ],
+  "thumbnail": "projects/servo-clock/image.jpg",
+  "externalLink": "https://github.com/judevam/ME35/tree/main/Clock",
   "aliases": []
  },
  {

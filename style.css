@@ -536,3 +536,35 @@ a.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 #project-blocks .image-gallery.single img { height: auto; max-height: 560px; }
 
 .project-year { margin-left: auto; }
+
+/* Code blocks (``` in project.md) */
+#project-blocks pre {
+  margin: 20px 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: #1B2430;
+  color: #E6EDF3;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+#project-blocks pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.code-block { margin: 20px 0; }
+.code-block summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+.code-block pre { margin-top: 12px; }
+
+/* One monospace font everywhere: inline code, code blocks and buttons use the site fonts */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+button { font-family: inherit; }

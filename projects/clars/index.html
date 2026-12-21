@@ -31,6 +31,7 @@
       <h1 class="name" style="font-size: clamp(2rem, 5vw, 3rem);">CLARS - A Walking Robot with an LLM Brain</h1>
       <p class="role">2026</p>
       <div class="stack-tags" style="margin-top: 16px;"><span class="tag">Robotics</span><span class="tag">Embedded Systems</span><span class="tag">LLM</span><span class="tag">Controls</span><span class="tag">CAD</span></div>
+      <div class="hero-actions" style="margin-top: 24px;"><a class="resume-btn" href="https://github.com/judevam/ME193-FINAL" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a></div>
     </div>
   </header>
 
@@ -98,8 +99,8 @@
 <li>5V portable battery (for the Q)</li>
 <li>4 x AA battery pack (for the servos)</li>
 </ul>
-<p><strong>CAD files:</strong> CentralBody, LeftLeg, RightLeg, LegLid, Central Lid, Connect Pin 1 and 2, Lift Link 1 and 2 (STL files).</p></div></div></section>
-<section><div class="wrap"><h2 class="section-title">Important Code</h2><div class="about-text"><p>Everything is in one repo. Two programs run on the robot, and the <code>tools/</code> folder runs on my laptop.</p>
+<p><strong>CAD files:</strong> the STL files for every printed part (central body and lid, left and right legs, leg lid, connect pins and lift links) are in the <a href="https://github.com/judevam/ME193-FINAL" target="_blank" rel="noopener noreferrer">GitHub repo</a>.</p></div></div></section>
+<section><div class="wrap"><h2 class="section-title">Important Code</h2><div class="about-text"><p>Everything is in <a href="https://github.com/judevam/ME193-FINAL" target="_blank" rel="noopener noreferrer">one GitHub repo</a>. Two programs run on the robot, and the <code>tools/</code> folder runs on my laptop.</p>
 <p><strong>On the robot (<code>app/me193-walker/</code>)</strong></p>
 <ul>
 <li><strong><code>python/main.py</code></strong>: The app's entry point. Receives an MQTT command, runs it through the safety layers, calls the model, validates the plan, runs the skills and publishes the reply and status.</li>

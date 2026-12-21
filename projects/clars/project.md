@@ -5,7 +5,7 @@ summary: A walking robot controlled by a language model that runs fully offline 
 tags: Robotics, Embedded Systems, LLM, Controls, CAD
 order: 0
 thumbnail: clars-front.jpg
-# link: https://github.com/...
+link: https://github.com/judevam/ME193-FINAL
 ---
 
 ## Who is CLARS?
@@ -113,11 +113,11 @@ https://youtu.be/j67StdGoZjk
 - 5V portable battery (for the Q)
 - 4 x AA battery pack (for the servos)
 
-**CAD files:** CentralBody, LeftLeg, RightLeg, LegLid, Central Lid, Connect Pin 1 and 2, Lift Link 1 and 2 (STL files).
+**CAD files:** the STL files for every printed part (central body and lid, left and right legs, leg lid, connect pins and lift links) are in the [GitHub repo](https://github.com/judevam/ME193-FINAL).
 
 ## Important Code
 
-Everything is in one repo. Two programs run on the robot, and the `tools/` folder runs on my laptop.
+Everything is in [one GitHub repo](https://github.com/judevam/ME193-FINAL). Two programs run on the robot, and the `tools/` folder runs on my laptop.
 
 **On the robot (`app/me193-walker/`)**
 

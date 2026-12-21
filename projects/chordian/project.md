@@ -4,7 +4,7 @@ year: 2025
 summary: Electronic Musical Instrument Design - An Electronic Accordion.
 tags: Music, Sensors, Electronics, Manufacturing
 aliases: project-one
-order: 1
+order: 5
 thumbnail: thumb.jpg
 link: https://mma.pages.tufts.edu/emid/
 ---

@@ -4,7 +4,7 @@ year: 2025
 summary: Electronics and Controls - Two custom PCBs designed in KiCad: a multi-voltage breadboard power supply and a high-current H-bridge motor driver.
 tags: KiCad, PCB Design, Electronics
 aliases: project-five
-order: 5
+order: 9
 thumbnail: hbridge.jpg
 ---
 

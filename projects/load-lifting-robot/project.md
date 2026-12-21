@@ -4,7 +4,7 @@ year: 2025
 summary: Electronics and Controls - Robot design to lift, move, and measure various payloads
 tags: Raspberry Pi, Circuit Design, Robotics
 aliases: project-three
-order: 2
+order: 6
 thumbnail: thumb1.jpg
 ---
 

@@ -68,7 +68,8 @@ def parse_body(body, folder, folder_url, used, warnings):
         url = resolve(src, folder_url)
         if kind == "image":
             # consecutive images become one gallery
-            if blocks and blocks[-1]["type"] == "gallery" and not text_buf:
+            if blocks and blocks[-1]["type"] == "gallery" and not any(text_buf):
+                text_buf.clear()          # blank lines between photos don't break the gallery
                 blocks[-1]["images"].append({"src": url, "caption": caption})
             else:
                 flush_text()
@@ -77,7 +78,19 @@ def parse_body(body, folder, folder_url, used, warnings):
             flush_text()
             blocks.append({"type": "video", "src": url})
 
+    in_code, code_buf = False, []
     for raw in body.splitlines():
+        if raw.strip().startswith("```"):          # ``` fenced code block: kept exactly as written
+            if in_code:
+                blocks.append({"type": "code", "text": "\n".join(code_buf).strip("\n")})
+                code_buf, in_code = [], False
+            else:
+                flush_text()
+                in_code = True
+            continue
+        if in_code:
+            code_buf.append(raw.rstrip())
+            continue
         line = raw.strip()
         if not line:
             text_buf.append("")
@@ -101,6 +114,8 @@ def parse_body(body, folder, folder_url, used, warnings):
             add_media("video", line)
             continue
         text_buf.append(line)
+    if in_code and code_buf:
+        blocks.append({"type": "code", "text": "\n".join(code_buf).strip("\n")})
     flush_text()
     return blocks
 
@@ -175,6 +190,7 @@ def inline_md(text):
     t = _html.escape(text, quote=False)
     t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s"]+|mailto:[^)\s"]+)\)',
                r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', t)
+    t = re.sub(r"\[([^\]]+)\]\(([\w\-.]+\.[A-Za-z0-9]{1,5})\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(^|[^*])\*([^*\s][^*]*)\*(?!\*)", r"\1<em>\2</em>", t)
@@ -209,7 +225,7 @@ def rich_text(text):
 
 
 def video_embed(src, title):
-    yt = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]+)", src)
+    yt = re.search(r"(?:youtube\.com/watch\?v=|youtube\.com/shorts/|youtube\.com/embed/|youtu\.be/)([\w-]+)", src)
     vm = re.search(r"vimeo\.com/(\d+)", src)
     if yt:
         return (f'<iframe src="https://www.youtube.com/embed/{yt.group(1)}" title="{esc(title)}" loading="lazy" '
@@ -269,6 +285,11 @@ def render_blocks_html(p, folder):
                     + "</figure>")
             cls = "image-gallery single" if len(figs) == 1 else "image-gallery"   # a lone image (diagram, screenshot) gets shown larger
             cur.append(f'<div class="{cls}">' + "".join(figs) + "</div>")
+        elif b["type"] == "code":
+            n_lines = b["text"].count("\n") + 1
+            pre = f'<pre><code>{esc(b["text"])}</code></pre>'
+            cur.append(pre if n_lines <= 30 else
+                       f'<details class="code-block"><summary>Show code ({n_lines} lines)</summary>{pre}</details>')
         elif b["type"] == "video":
             n_vid += 1
             cur.append(f'<div class="video-wrapper">{video_embed(page_src(b["src"], slug), f"{title} - video {n_vid}")}</div>')
@@ -309,7 +330,7 @@ PAGE = Template("""<!DOCTYPE html>
       <h1 class="name" style="font-size: clamp(2rem, 5vw, 3rem);">$title</h1>
       <p class="role">$year</p>
       <div class="stack-tags" style="margin-top: 16px;">$tags</div>
-    </div>
+$toplink    </div>
   </header>
 
   <main>
@@ -337,16 +358,22 @@ def write_page(p, folder):
     if thumb:
         url = thumb if thumb.startswith("http") else f"{SITE_URL}/{thumb}"
         ogimage = f'<meta property="og:image" content="{esc(url)}" />'
-    external = ""
-    if p["externalLink"]:
+    external, toplink = "", ""
+    link = p["externalLink"]
+    if link and "github.com" in link:
+        # GitHub projects get a button right at the top of the page
+        toplink = ('      <div class="hero-actions" style="margin-top: 24px;">'
+                   f'<a class="resume-btn" href="{esc(link)}" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>'
+                   '</div>\n')
+    elif link:
         external = ('    <section><div class="wrap"><h2 class="section-title">Link</h2><div class="contact-links">'
-                    f'<a href="{esc(p["externalLink"])}" target="_blank" rel="noopener noreferrer">View live link &#8599;</a>'
+                    f'<a href="{esc(link)}" target="_blank" rel="noopener noreferrer">View live link &#8599;</a>'
                     '</div></div></section>')
     page = PAGE.substitute(
         title=esc(p["title"]), site=esc(SITE_NAME), desc=esc(p["summary"] or f'{p["title"]} - project by {SITE_NAME}'),
         url=f'{SITE_URL}/projects/{p["id"]}/', ogimage=ogimage, eyebrow=(f'<p class="eyebrow">{esc(p["code"])}</p>' if p["code"] else ""), year=esc(p["year"]),
         tags="".join(f'<span class="tag">{esc(t)}</span>' for t in p["stack"]),
-        blocks=render_blocks_html(p, folder), external=external)
+        blocks=render_blocks_html(p, folder), external=external, toplink=toplink)
     (folder / "index.html").write_text(page, encoding="utf-8")
 
 

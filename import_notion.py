@@ -113,19 +113,53 @@ class Importer:
             return None
         name = re.sub(r"[^\w.\-]+", "-", src.name).strip("-")
         name = re.sub(r"^(Untitled|image)(-\d+)?", lambda m: "image" + (m.group(2) or ""), name)
+        as_jpeg = self.is_heavy_photo(src)
+        if as_jpeg:
+            name = Path(name).stem + ".jpg"
         final, n = name, 2
         while final in self.copied.values():
             final = f"{Path(name).stem}-{n}{Path(name).suffix}"; n += 1
         if not self.dry:
             self.dest.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, self.dest / final)
+            if as_jpeg:
+                from PIL import Image, ImageOps
+                with Image.open(src) as im:
+                    im = ImageOps.exif_transpose(im).convert("RGB")
+                    im.thumbnail((1600, 1600))
+                    im.save(self.dest / final, "JPEG", quality=84, optimize=True, progressive=True)
+            else:
+                shutil.copy2(src, self.dest / final)
         self.copied[rel] = final
         return final
 
+    @staticmethod
+    def is_heavy_photo(path):
+        """A big PNG that is ~0.3+ bytes per pixel is a photo saved as PNG: JPEG is ~5x smaller.
+        Flat diagrams/screenshots compress to ~0.1 bytes per pixel, so they stay PNG and stay sharp."""
+        if path.suffix.lower() != ".png" or path.stat().st_size < 400 * 1024:
+            return False
+        try:
+            from PIL import Image
+            with Image.open(path) as im:
+                if im.mode in ("RGBA", "LA") and im.getchannel("A").getextrema()[0] < 255:
+                    return False                      # really transparent: keep PNG
+                if "transparency" in im.info:
+                    return False
+                return path.stat().st_size / (im.width * im.height) > 0.3
+        except Exception:
+            return False
+
     def convert(self, body):
-        out = []
+        out, in_code = [], False
         body = re.sub(r"</?(aside|details|summary|callout|columns|column)[^>]*>", "", body)
         for raw in body.splitlines():
+            if raw.strip().startswith("```"):          # code block: copy through untouched
+                in_code = not in_code
+                out.append(raw.strip() if not in_code or raw.strip() == "```" else "```")
+                continue
+            if in_code:
+                out.append(raw.rstrip())
+                continue
             line = raw.rstrip()
             s = line.strip()
             if re.match(r"^\|.*\|$", s) and not re.match(r"^\|[\s:\-|]+\|$", s):
@@ -133,6 +167,8 @@ class Importer:
             if re.match(r"^\|[\s:\-|]+\|$", s):
                 continue
             if re.fullmatch(r"-{3,}", s):            # horizontal rule
+                continue
+            if s and len(s) <= 4 and not re.search(r"[A-Za-z0-9]", s):   # Notion callout icon
                 continue
             # images:  ![alt](path)   (possibly several on a line)
             def img(m):
@@ -148,7 +184,7 @@ class Importer:
             if s2 != s:
                 out.append(s2)
                 continue
-            # a link on its own line: embed (youtube/vimeo, local video) or carry the file along
+            # a link on its own line: embed (youtube/vimeo, local video/image) or offer the file as a download
             m = re.fullmatch(r"\[([^\]]*)\]\(([^)]+)\)", s)
             if m:
                 label, ref = m.group(1), m.group(2).strip()
@@ -159,13 +195,16 @@ class Importer:
                     if f and Path(f).suffix.lower() in VID | IMG:
                         out.append(f"![]({f})")
                     elif f:
-                        out.append(f"{label} (file: {f})")
+                        out.append(f"- [{label or f}]({f})")
                     continue
             if EMBED.match(s):
                 out.append(s); continue
-            # inline links to local files: keep the words, drop the dead link
-            s = re.sub(r"\[([^\]]+)\]\((?!https?://|mailto:)[^)]+\)", r"\1", s)
-            s = re.sub(r"^(\s*)•\s*", r"\1- ", s)
+            # inline links to local files: copy the file and keep the link
+            def local_link(m):
+                f = self.copy(m.group(2))
+                return f"[{m.group(1)}]({f})" if f else m.group(1)
+            s = re.sub(r"\[([^\]]+)\]\((?!https?://|mailto:)([^)]+)\)", local_link, s)
+            s = re.sub(r"^(\s*)\u2022\s*", r"\1- ", s)
             out.append(s)
         text = "\n".join(out)
         return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"

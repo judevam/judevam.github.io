@@ -4,7 +4,7 @@ year: 2025
 summary: Electronics and Controls - Building a game from scratch using microcontrollers and motors
 tags: Design, Electronics, Controls, Sensors
 aliases: project-two
-order: 3
+order: 7
 thumbnail: front.jpg
 ---
 
