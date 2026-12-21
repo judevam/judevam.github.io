@@ -34,4 +34,4 @@ To create a final design, high-fidelity prototype, we polished the final mechani
 
 ## More
 
-![](Vid.mp4)
+https://youtu.be/PON-aWfM4AE

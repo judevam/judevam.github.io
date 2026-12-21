@@ -55,7 +55,8 @@ def optimize_file(path):
             else:
                 return before, before
         after = tmp.stat().st_size
-        if after < before:
+        # only keep the result if it really helps - avoids re-compressing the same photo on every run
+        if after < before * 0.9:
             tmp.replace(path)
             return before, after
         tmp.unlink()
