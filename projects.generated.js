@@ -14,6 +14,7 @@
    "CAD"
   ],
   "thumbnail": "projects/clars/clars-front.jpg",
+  "thumbPos": "",
   "externalLink": "https://github.com/judevam/ME193-FINAL",
   "aliases": []
  },
@@ -31,6 +32,7 @@
    "Music"
   ],
   "thumbnail": "projects/djude/image.jpg",
+  "thumbPos": "center 25%",
   "externalLink": "https://github.com/judevam/ME35/tree/main/Midterm%20Robot%20Pet",
   "aliases": []
  },
@@ -48,6 +50,7 @@
    "Controls"
   ],
   "thumbnail": "projects/marble-drawing/image-1.jpg",
+  "thumbPos": "",
   "externalLink": "https://github.com/judevam/FinalRobotME35/tree/main",
   "aliases": []
  },
@@ -64,6 +67,7 @@
    "Python"
   ],
   "thumbnail": "projects/finger-lock-vault/vault-build.png",
+  "thumbPos": "",
   "externalLink": "https://github.com/judevam/ME193",
   "aliases": []
  },
@@ -81,6 +85,7 @@
    "CAD"
   ],
   "thumbnail": "projects/line-following-robot/1e12d565-7bb4-408e-aa73-c52d70674ed0.jpg",
+  "thumbPos": "",
   "externalLink": "https://github.com/judevam/ME35/tree/main/ESPNOW",
   "aliases": []
  },
@@ -98,6 +103,7 @@
    "Electronics"
   ],
   "thumbnail": "projects/servo-clock/image.jpg",
+  "thumbPos": "",
   "externalLink": "https://github.com/judevam/ME35/tree/main/Clock",
   "aliases": []
  },
@@ -114,6 +120,7 @@
    "Manufacturing"
   ],
   "thumbnail": "projects/chordian/thumb.jpg",
+  "thumbPos": "",
   "externalLink": "https://mma.pages.tufts.edu/emid/",
   "aliases": [
    "project-one"
@@ -131,6 +138,7 @@
    "Robotics"
   ],
   "thumbnail": "projects/load-lifting-robot/thumb1.jpg",
+  "thumbPos": "",
   "externalLink": "",
   "aliases": [
    "project-three"
@@ -149,6 +157,7 @@
    "Sensors"
   ],
   "thumbnail": "projects/tabletop-ball-game/front.jpg",
+  "thumbPos": "",
   "externalLink": "",
   "aliases": [
    "project-two"
@@ -167,6 +176,7 @@
    "Design"
   ],
   "thumbnail": "projects/dog-treat-dispenser/final.jpg",
+  "thumbPos": "",
   "externalLink": "",
   "aliases": [
    "project-four"
@@ -184,6 +194,7 @@
    "Electronics"
   ],
   "thumbnail": "projects/custom-pcb-design/hbridge.jpg",
+  "thumbPos": "",
   "externalLink": "",
   "aliases": [
    "project-five"

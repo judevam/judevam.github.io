@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const tagsHtml = (p.stack || []).map(s => `<span class="tag">${escapeHtml(s)}</span>`).join("");
     const thumbHtml = p.thumbnail
-      ? `<img class="project-thumb" src="${escapeHtml(p.thumbnail)}" alt="${escapeHtml(p.title)}" loading="lazy" />`
+      ? `<img class="project-thumb" src="${escapeHtml(p.thumbnail)}" alt="${escapeHtml(p.title)}" loading="lazy"${p.thumbPos ? ` style="object-position:${escapeHtml(p.thumbPos)}"` : ""} />`
       : "";
 
     card.innerHTML = `

@@ -4,6 +4,7 @@ year: 2026
 summary: A desktop companion robot that controls Spotify with a joystick, picks playlists from colored vinyl records with a color sensor, and bobs its head to the music.
 tags: Robotics, CAD, Embedded Systems, Electronics, Music
 order: 1
+thumbpos: center 25%
 link: https://github.com/judevam/ME35/tree/main/Midterm%20Robot%20Pet
 ---
 

@@ -168,6 +168,8 @@ def build_project(folder):
         "summary": meta.get("summary", ""),
         "stack": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
         "thumbnail": thumb,
+        # optional: which part of the cover photo the homepage card keeps, e.g.  thumbpos: center top
+        "thumbPos": meta.get("thumbpos", ""),
         "externalLink": meta.get("link", ""),
         # old URLs that should keep working, e.g.  aliases: project-one, project-two
         "aliases": [t.strip() for t in meta.get("aliases", "").split(",") if t.strip()],
@@ -388,7 +390,8 @@ def write_home_cards(projects):
     html = idx.read_text(encoding="utf-8")
     cards = []
     for p in projects:
-        thumb = (f'<img class="project-thumb" src="{esc(p["thumbnail"])}" alt="{esc(p["title"])}" loading="lazy" />'
+        thumb = (f'<img class="project-thumb" src="{esc(p["thumbnail"])}" alt="{esc(p["title"])}" loading="lazy"'
+                 + (f' style="object-position:{esc(p["thumbPos"])}"' if p["thumbPos"] else "") + " />"
                  if p["thumbnail"] else "")
         code = f'<span class="project-code">{esc(p["code"])}</span>' if p["code"] else ""
         tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in p["stack"])
